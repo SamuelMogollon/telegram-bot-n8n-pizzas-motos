@@ -1,0 +1,219 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        32
+      ],
+      "id": "e21a5040-1e0c-4b52-bf98-ce24dc2f9d9f",
+      "name": "Telegram Trigger",
+      "webhookId": "a3f83c1d-4e8d-4010-969a-0f1b49315091",
+      "credentials": {
+        "telegramApi": {
+          "id": "46nGlYSglpIteRfl",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "pizza",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "0d78a71c-c7c8-4e54-9989-169f25aab6ce"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 3
+                },
+                "conditions": [
+                  {
+                    "id": "7d6ccc81-301d-4ea4-9053-12b3b2b3298a",
+                    "leftValue": "={{ $json.message.text }}",
+                    "rightValue": "motos",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {
+          "fallbackOutput": "extra"
+        }
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.4,
+      "position": [
+        208,
+        16
+      ],
+      "id": "beb73822-b625-43e2-a386-a62a0ba72b97",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": " ¡Aquí tienes nuestras pizzas!  1. Margherita - $25.000 2. Pepperoni - $28.000 3. Hawaiana - $27.000 4. BBQ Pollo - $30.000  ¿Cuál te llama la atención?",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        -80
+      ],
+      "id": "374f0745-bd4a-49c6-a548-76be68ccdb8b",
+      "name": "Send a text message",
+      "webhookId": "1e6d60a1-8e66-4fc5-a4f3-c2eab917cbd8",
+      "credentials": {
+        "telegramApi": {
+          "id": "46nGlYSglpIteRfl",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": " ¡Bienvenido a nuestra sección de motos!  Tenemos las mejores opciones para ti. ¿Qué tipo de moto te interesa?  1. Deportivas 2. Urbanas 3. Todoterreno",
+        "replyMarkup": "=none",
+        "forceReply": {},
+        "replyKeyboardOptions": {},
+        "replyKeyboardRemove": {},
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        48
+      ],
+      "id": "8c79d826-d48d-4aec-a910-c51c8f19d489",
+      "name": "Send a text message1",
+      "webhookId": "30d3df31-da28-4730-b088-2f15d72a1270",
+      "credentials": {
+        "telegramApi": {
+          "id": "46nGlYSglpIteRfl",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
+        "text": "No entendí tu mensaje 😅  Por favor escribe:  pizza - para ver nuestro menú de pizzas  motos - para ver nuestras motos",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        176
+      ],
+      "id": "078fb503-17d2-47d3-9a17-66a5f7e747e8",
+      "name": "Send a text message2",
+      "webhookId": "60778761-9d47-42df-b819-ca685364c712",
+      "credentials": {
+        "telegramApi": {
+          "id": "46nGlYSglpIteRfl",
+          "name": "Telegram account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Telegram Trigger": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Send a text message2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e5dcf40d-c754-4ace-b250-66d7bbb0f6b0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "b71006f0d6aa66ea329fd189e81a6ed481016b9ed7316c6065c311cb40b8b3d5"
+  },
+  "id": "mNvd5hZgrSxuSz12",
+  "tags": []
+}
