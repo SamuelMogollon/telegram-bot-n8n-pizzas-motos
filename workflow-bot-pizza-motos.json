@@ -91,7 +91,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": " ¡Aquí tienes nuestras pizzas!  1. Margherita - $25.000 2. Pepperoni - $28.000 3. Hawaiana - $27.000 4. BBQ Pollo - $30.000  ¿Cuál te llama la atención?",
+        "text": "=¡Aquí tienes nuestras pizzas!\n\n{{ $('Get row(s) in sheet').all().map(row => `• ${row.json.nombre} - $${row.json.precio}\\n  ${row.json.descripcion}`).join('\\n\\n') }}",
         "additionalFields": {
           "parse_mode": "Markdown"
         }
@@ -99,12 +99,13 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        480,
+        688,
         -80
       ],
       "id": "374f0745-bd4a-49c6-a548-76be68ccdb8b",
       "name": "Send a text message",
       "webhookId": "1e6d60a1-8e66-4fc5-a4f3-c2eab917cbd8",
+      "executeOnce": true,
       "credentials": {
         "telegramApi": {
           "id": "46nGlYSglpIteRfl",
@@ -115,7 +116,7 @@
     {
       "parameters": {
         "chatId": "={{ $('Telegram Trigger').item.json.message.chat.id }}",
-        "text": " ¡Bienvenido a nuestra sección de motos!  Tenemos las mejores opciones para ti. ¿Qué tipo de moto te interesa?  1. Deportivas 2. Urbanas 3. Todoterreno",
+        "text": "= ¡Aquí tienes nuestras motos!\n\n{{ $('Get row(s) in sheet1').all().map(row => `• ${row.json.nombre} - ${row.json.tipo} - $${row.json.precio}`).join('\\n\\n') }}",
         "replyMarkup": "=none",
         "forceReply": {},
         "replyKeyboardOptions": {},
@@ -127,12 +128,13 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        480,
-        48
+        688,
+        80
       ],
       "id": "8c79d826-d48d-4aec-a910-c51c8f19d489",
       "name": "Send a text message1",
       "webhookId": "30d3df31-da28-4730-b088-2f15d72a1270",
+      "executeOnce": true,
       "credentials": {
         "telegramApi": {
           "id": "46nGlYSglpIteRfl",
@@ -151,8 +153,8 @@
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1.2,
       "position": [
-        480,
-        176
+        608,
+        320
       ],
       "id": "078fb503-17d2-47d3-9a17-66a5f7e747e8",
       "name": "Send a text message2",
@@ -161,6 +163,72 @@
         "telegramApi": {
           "id": "46nGlYSglpIteRfl",
           "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1M3QwwLivUc2_PHxBvZSqD7W63ZuS68-hi5SMg0CzSSM",
+          "mode": "list",
+          "cachedResultName": "bot-pizza-motos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M3QwwLivUc2_PHxBvZSqD7W63ZuS68-hi5SMg0CzSSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "pizza",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M3QwwLivUc2_PHxBvZSqD7W63ZuS68-hi5SMg0CzSSM/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        400,
+        -80
+      ],
+      "id": "11dda731-3bd1-4521-9a53-1f891d363cad",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "c2tHdsvsWOMRlKqn",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1M3QwwLivUc2_PHxBvZSqD7W63ZuS68-hi5SMg0CzSSM",
+          "mode": "list",
+          "cachedResultName": "bot-pizza-motos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M3QwwLivUc2_PHxBvZSqD7W63ZuS68-hi5SMg0CzSSM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1905449921,
+          "mode": "list",
+          "cachedResultName": "motos",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1M3QwwLivUc2_PHxBvZSqD7W63ZuS68-hi5SMg0CzSSM/edit#gid=1905449921"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        480,
+        80
+      ],
+      "id": "27655bd7-3a2a-4659-92b6-9f83d3b84dd6",
+      "name": "Get row(s) in sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "c2tHdsvsWOMRlKqn",
+          "name": "Google Sheets account"
         }
       }
     }
@@ -182,14 +250,14 @@
       "main": [
         [
           {
-            "node": "Send a text message",
+            "node": "Get row(s) in sheet",
             "type": "main",
             "index": 0
           }
         ],
         [
           {
-            "node": "Send a text message1",
+            "node": "Get row(s) in sheet1",
             "type": "main",
             "index": 0
           }
@@ -202,6 +270,28 @@
           }
         ]
       ]
+    },
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet1": {
+      "main": [
+        [
+          {
+            "node": "Send a text message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": true,
@@ -209,7 +299,7 @@
     "executionOrder": "v1",
     "binaryMode": "separate"
   },
-  "versionId": "e5dcf40d-c754-4ace-b250-66d7bbb0f6b0",
+  "versionId": "f99449d2-985b-4af7-8c68-d6f104b0d84b",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "b71006f0d6aa66ea329fd189e81a6ed481016b9ed7316c6065c311cb40b8b3d5"
